@@ -580,11 +580,13 @@ footer { padding: 28px 7%; background: #101329; color: #aeb8cb; font-size: .85re
   padding:25px 22px; border:1px solid #e5eaf1; border-radius:18px;
   background:#fff; min-height:190px; box-shadow:0 8px 24px rgba(15,23,42,.035);
 }
-.approach-step .num {
-  width:39px;height:39px;display:flex;align-items:center;justify-content:center;
-  border-radius:12px;background:#f0edfb;color:#6846c6;font-weight:800;
-  margin-bottom:17px;font-size:.85rem;
+.approach-step .step-logo {
+  width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  border-radius:13px;background:#f0edfb;color:#6846c6;
+  margin-bottom:17px;font-size:1.35rem;
+  border:1px solid #e2daf8;
 }
+.approach-step .step-logo i { filter: drop-shadow(0 2px 2px rgba(35,45,75,.12)); }
 .approach-step h3 { font-size:1rem; margin-bottom:8px; }
 .approach-step p { color:#667085;font-size:.86rem;line-height:1.7; }
 .approach-note {
@@ -795,6 +797,276 @@ footer {
 }
 </style>
 
+
+<style id="svs-responsive-navigation-and-layout">
+nav { gap: 18px; }
+.mobile-menu-btn {
+    display: none; flex: 0 0 auto; width: 46px; height: 46px;
+    align-items: center; justify-content: center; border: 1px solid #e5eaf2;
+    border-radius: 12px; background: #fff; color: #6846c6;
+    font-size: 1.25rem; cursor: pointer; box-shadow: 0 5px 14px rgba(15,23,42,.08);
+}
+.nav-links a:focus-visible, .mobile-menu-btn:focus-visible, .btn:focus-visible {
+    outline: 3px solid rgba(37,99,235,.35); outline-offset: 4px;
+}
+@media (max-width: 1100px) {
+    nav { min-height: 72px; padding: .65rem 5%; }
+    .mobile-menu-btn { display: inline-flex; }
+    .nav-links {
+        position: fixed; top: 72px; right: 0; left: auto;
+        width: min(390px, 88vw); height: calc(100dvh - 72px);
+        max-height: calc(100vh - 72px); overflow-y: auto;
+        overscroll-behavior: contain; padding: 22px 24px 36px; margin: 0;
+        display: flex; flex-direction: column; align-items: stretch;
+        justify-content: flex-start; gap: 4px; background: rgba(255,255,255,.98);
+        border-left: 1px solid #e8edf4; box-shadow: -18px 18px 40px rgba(15,23,42,.14);
+        transform: translateX(110%); visibility: hidden; pointer-events: none;
+        transition: transform .28s ease, visibility .28s ease; z-index: 1001;
+    }
+    .nav-links.active {
+        right: 0; transform: translateX(0); visibility: visible; pointer-events: auto;
+    }
+    .nav-links li { width: 100%; }
+    .nav-links a {
+        display: flex; align-items: center; width: 100%; padding: 13px 14px;
+        border-radius: 10px; font-size: .96rem;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { background: #f2effb; }
+    .nav-links a::after { display: none; }
+    body.menu-open { overflow: hidden; }
+}
+@media (max-width: 600px) {
+    nav { padding: .6rem 4%; }
+    .logo { gap: 8px; min-width: 0; }
+    .logo img { height: 38px; max-width: 48px; }
+    .logo span:first-child {
+        font-size: clamp(.92rem, 4vw, 1.08rem) !important;
+        white-space: normal !important;
+    }
+    .logo span:last-child { font-size: .64rem !important; letter-spacing: 1px !important; }
+    .mobile-menu-btn { width: 42px; height: 42px; }
+    #home { padding: 112px 5% 58px; }
+    .hero-text h1 { font-size: clamp(2.05rem, 9vw, 2.8rem); }
+    .hero-text > p { font-size: .98rem; }
+    .hero-text > div { gap: 14px !important; }
+    .stat-item { font-size: .76rem; }
+    .stat-item b { font-size: 1.3rem; }
+    .hero-text .btn { width: 100%; margin: 8px 0 0 !important; text-align: center; }
+    .hero-image img { aspect-ratio: 1.2; }
+    section { padding: 62px 5% 52px; }
+    h2 { font-size: clamp(1.7rem, 7vw, 2.15rem); }
+    .grid, .plan-grid, .solution-grid, .integrated-grid, .approach-grid,
+    .technology-grid, .showcase-grid, .industry-band, .device-band,
+    .why-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    .showcase-tile:first-child { min-height: 245px; }
+    .trust-strip { grid-template-columns: 1fr; }
+    .integrated-cta { padding: 24px 20px; }
+    .whatsapp-float { width: 52px; height: 52px; right: 16px; bottom: 16px; font-size: 26px; }
+}
+@media (min-width: 1101px) {
+    /* Larger, polished desktop header; all navigation stays on one line. */
+    nav {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        min-height: 88px;
+        padding: .9rem 4%;
+        gap: clamp(10px, 1.15vw, 20px);
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 8px 28px rgba(35, 25, 65, .08);
+        border-bottom: 3px solid var(--brand-green-light);
+        backdrop-filter: blur(12px);
+    }
+    nav .logo { flex: 0 0 auto; gap: 14px; }
+    nav .logo img { height: 54px; }
+    nav .logo span:first-child { font-size: 1.55rem !important; }
+    nav .logo span:last-child { font-size: .92rem !important; letter-spacing: 1.8px !important; }
+    .nav-links {
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: clamp(5px, .58vw, 10px);
+        min-width: 0;
+        white-space: nowrap;
+    }
+    .nav-links li { flex: 0 0 auto; }
+    .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        font-size: clamp(.72rem, .76vw, .88rem);
+        font-weight: 700;
+        padding: 9px 2px;
+        color: #475569;
+        transition: color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .nav-links a:hover { color: var(--brand-purple); transform: translateY(-1px); }
+    .nav-links li:last-child a {
+        padding: 11px 16px;
+        margin-left: 3px;
+        border-radius: 999px;
+        color: #fff;
+        background: linear-gradient(135deg, #7030a0, #4c267d);
+        box-shadow: 0 6px 16px rgba(112,48,160,.24);
+    }
+    .nav-links li:last-child a:hover {
+        color: #fff;
+        background: linear-gradient(135deg, #5d268a, #35185d);
+        box-shadow: 0 9px 20px rgba(112,48,160,.3);
+    }
+}
+</style>
+
+
+
+<style id="svs-unified-3d-theme">
+/* Unified soft-3D design system across desktop and mobile */
+:root {
+  --svs-3d-purple: #6846c6;
+  --svs-3d-blue: #315fce;
+  --svs-3d-mint: #16a6a1;
+  --svs-3d-ink: #20283a;
+  --svs-3d-surface: #ffffff;
+  --svs-3d-shadow: 0 14px 28px rgba(36, 43, 78, .10), 0 4px 9px rgba(36, 43, 78, .06), inset 0 1px 0 rgba(255,255,255,.95);
+  --svs-3d-shadow-hover: 0 22px 38px rgba(36, 43, 78, .16), 0 8px 14px rgba(36, 43, 78, .08), inset 0 1px 0 rgba(255,255,255,.98);
+}
+body { background: #f4f6fb; color: var(--svs-3d-ink); }
+nav {
+  box-shadow: 0 10px 26px rgba(32, 40, 58, .13), inset 0 -1px 0 rgba(255,255,255,.95);
+}
+.logo img { filter: drop-shadow(0 5px 5px rgba(31,41,55,.18)); }
+.nav-links a { transition: color .22s ease, transform .22s ease, text-shadow .22s ease; }
+.nav-links a:hover { text-shadow: 0 2px 8px rgba(104,70,198,.22); }
+.nav-links li:last-child a {
+  box-shadow: 0 7px 0 #39216e, 0 11px 20px rgba(74,42,132,.28), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  transform: translateY(-2px);
+}
+.nav-links li:last-child a:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #39216e, 0 15px 24px rgba(74,42,132,.32), inset 0 1px 0 rgba(255,255,255,.4) !important; }
+.mobile-menu-btn {
+  background: linear-gradient(145deg,#fff,#e9eaf2) !important;
+  border: 1px solid #e0e3ed !important;
+  box-shadow: 6px 6px 13px rgba(32,40,58,.12), -4px -4px 10px rgba(255,255,255,.95) !important;
+}
+#home { background-color: #f4f6fb; }
+.hero-image img {
+  box-shadow: 18px 20px 38px rgba(28,39,73,.19), -8px -8px 20px rgba(255,255,255,.9) !important;
+}
+/* Shared raised surfaces */
+.card, .plan-card, .integrated-card, .approach-step, .contact-card,
+.technology-item, .showcase-tile, .why-item, .industry-band,
+.device-band, .approach-note, .integrated-cta, .trust-strip,
+.solution-card, .feature-card, .service-card {
+  border: 1px solid rgba(224,229,241,.95) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,#ffffff 0%,#f7f8fc 100%);
+  box-shadow: var(--svs-3d-shadow);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.card:hover, .plan-card:hover, .integrated-card:hover, .approach-step:hover,
+.contact-card:hover, .technology-item:hover, .showcase-tile:hover,
+.why-item:hover, .solution-card:hover, .feature-card:hover, .service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--svs-3d-shadow-hover);
+  border-color: rgba(104,70,198,.25) !important;
+}
+.card, .plan-card, .integrated-card, .approach-step, .contact-card,
+.technology-item, .showcase-tile, .solution-card, .feature-card, .service-card {
+  position: relative;
+  overflow: hidden;
+}
+.card::after, .plan-card::after, .integrated-card::after,
+.approach-step::after, .contact-card::after, .technology-item::after,
+.showcase-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg,rgba(255,255,255,.45),transparent 34%,transparent 72%,rgba(104,70,198,.035));
+}
+.plan-card.popular { box-shadow: 0 16px 32px rgba(104,70,198,.16), inset 0 1px 0 #fff !important; }
+.integrated-card img, .showcase-tile img, .industry-band img, .device-band img {
+  filter: saturate(1.04);
+  box-shadow: 0 10px 22px rgba(26,35,65,.16);
+}
+.card i, .why-item i, .contact-card i, .technology-item i,
+.integrated-card i, .approach-step .step-logo {
+  text-shadow: 0 3px 5px rgba(35,45,75,.16);
+  filter: drop-shadow(0 4px 4px rgba(35,45,75,.12));
+}
+.card i, .contact-card i, .technology-item i {
+  border-radius: 16px;
+}
+.btn, button:not(.mobile-menu-btn) {
+  border-radius: 13px;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-primary, .btn {
+  box-shadow: 0 6px 0 #3c2b82, 0 11px 20px rgba(75,63,150,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  transform: translateY(-2px);
+}
+.btn-primary:hover, .btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 #3c2b82, 0 16px 25px rgba(75,63,150,.28), inset 0 1px 0 rgba(255,255,255,.4);
+  filter: saturate(1.08);
+}
+.btn:active, .btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #3c2b82, 0 4px 9px rgba(75,63,150,.18);
+}
+.badge, .section-tag:not(.hero-text .section-tag) {
+  text-shadow: 0 1px 1px rgba(0,0,0,.08);
+}
+#contact {
+  background: #3a1f5d;
+  color: #fff;
+  box-shadow: none;
+}
+#contact .contact-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 12px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#contact .contact-card:hover {
+  background: rgba(255,255,255,.10);
+  transform: translateY(-3px);
+  box-shadow: none;
+}
+.whatsapp-float {
+  box-shadow: 0 7px 0 #159447, 0 13px 22px rgba(0,0,0,.22), inset 0 2px 3px rgba(255,255,255,.4);
+  transform: translateY(-2px);
+}
+.whatsapp-float:hover { transform: translateY(-5px) scale(1.04); box-shadow: 0 9px 0 #159447, 0 18px 26px rgba(0,0,0,.25); }
+footer { box-shadow: inset 0 10px 22px rgba(0,0,0,.18); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media (max-width: 1100px) {
+  .nav-links { box-shadow: -14px 14px 28px rgba(25,32,58,.16), inset 2px 0 5px rgba(255,255,255,.9); }
+}
+@media (max-width: 600px) {
+  .card, .plan-card, .integrated-card, .approach-step, .contact-card,
+  .technology-item, .showcase-tile { border-radius: 18px !important; }
+  .btn, .btn-primary { width: auto; max-width: 100%; }
+  .hero-image img { box-shadow: 10px 12px 24px rgba(28,39,73,.17), -4px -4px 12px rgba(255,255,255,.9) !important; }
+}
+</style>
+
+
+<style id="svs-requested-logo-and-classic-contact-update">
+.footer-brand { display:inline-flex; align-items:center; justify-content:center; gap:12px; margin-bottom:18px; color:#fff; text-decoration:none; }
+.footer-brand img { width:auto; height:48px; object-fit:contain; }
+.footer-brand span { display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; }
+.footer-brand strong { font-size:1.1rem; letter-spacing:-.02em; }
+.footer-brand small { margin-top:4px; color:#b9e86c; font-weight:800; letter-spacing:.16em; font-size:.68rem; }
+#contact .contact-card i { display:block; margin:0 auto 16px; }
+@media(max-width:600px) { .footer-brand img { height:42px; } .approach-step .step-logo { width:48px; height:48px; } }
+</style>
+
 </head>
 <body>
 
@@ -812,11 +1084,13 @@ footer {
             </div>
         </a>
 
-        <div class="mobile-menu-btn" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button"
+                aria-label="Open navigation menu" aria-controls="navLinks"
+                aria-expanded="false" onclick="toggleMenu()">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
 
-        <ul class="nav-links" id="navLinks">
+        <ul class="nav-links" id="navLinks" aria-label="Main navigation">
             <li><a href="#home" onclick="toggleMenu()">Home</a></li>
             <li><a href="#services" onclick="toggleMenu()">Services</a></li>
             <li><a href="#technology" onclick="toggleMenu()">Technology</a></li>
@@ -1381,14 +1655,14 @@ footer {
         <h2>From Requirement to Ongoing Support</h2>
         <p class="integrated-lead">A structured delivery approach helps keep requirements, installation, testing and handover aligned from the start.</p>
         <div class="approach-grid">
-            <div class="approach-step"><div class="num">01</div><h3>Discover</h3><p>Understand your users, site, devices, systems, business needs and timelines.</p></div>
-            <div class="approach-step"><div class="num">02</div><h3>Assess</h3><p>Review existing infrastructure, connectivity, security and operational requirements.</p></div>
-            <div class="approach-step"><div class="num">03</div><h3>Design</h3><p>Prepare a practical solution scope, technical plan and required equipment list.</p></div>
-            <div class="approach-step"><div class="num">04</div><h3>Plan</h3><p>Coordinate site readiness, resources, schedule and project responsibilities.</p></div>
-            <div class="approach-step"><div class="num">05</div><h3>Deploy</h3><p>Coordinate installation, configuration and implementation against the agreed scope.</p></div>
-            <div class="approach-step"><div class="num">06</div><h3>Test</h3><p>Validate connectivity, system operation and key requirements before handover.</p></div>
-            <div class="approach-step"><div class="num">07</div><h3>Handover</h3><p>Provide relevant documentation, asset details and operational guidance.</p></div>
-            <div class="approach-step"><div class="num">08</div><h3>Support</h3><p>Continue with maintenance and support under the agreed service arrangement.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3>Discover</h3><p>Understand your users, site, devices, systems, business needs and timelines.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></div><h3>Assess</h3><p>Review existing infrastructure, connectivity, security and operational requirements.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-pen-ruler"></i></div><h3>Design</h3><p>Prepare a practical solution scope, technical plan and required equipment list.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></div><h3>Plan</h3><p>Coordinate site readiness, resources, schedule and project responsibilities.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Deploy</h3><p>Coordinate installation, configuration and implementation against the agreed scope.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-vial-circle-check"></i></div><h3>Test</h3><p>Validate connectivity, system operation and key requirements before handover.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-file-circle-check"></i></div><h3>Handover</h3><p>Provide relevant documentation, asset details and operational guidance.</p></div>
+            <div class="approach-step"><div class="step-logo" aria-hidden="true"><i class="fa-solid fa-headset"></i></div><h3>Support</h3><p>Continue with maintenance and support under the agreed service arrangement.</p></div>
         </div>
         <div class="approach-note"><strong>Project clarity matters.</strong> Scope, service levels, deliverables, timelines and support responsibilities should be confirmed in the proposal before work begins.</div>
     </section>
@@ -1439,24 +1713,52 @@ footer {
     </section>
 
     <footer>
-        <p>&copy; 2026 Sri Viswa Sakshi IT Solutions.        All Rights Reserved.</p>
+        <a href="#home" class="footer-brand" aria-label="Sri Viswa Sakshi IT Solutions home">
+            <img src="111111.png" alt="Sri Viswa Sakshi logo">
+            <span><strong>Sri Viswa Sakshi</strong><small>IT SOLUTIONS</small></span>
+        </a>
+        <p>&copy; 2026 Sri Viswa Sakshi IT Solutions. All Rights Reserved.</p>
     </footer>
-
     <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-            
-            // Toggle Icon
-            const icon = document.querySelector('.mobile-menu-btn i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
+        (() => {
+            const menu = document.getElementById('navLinks');
+            const menuButton = document.getElementById('mobileMenuBtn');
+            if (!menu || !menuButton) return;
+
+            const icon = menuButton.querySelector('i');
+            const mobileQuery = window.matchMedia('(max-width: 1100px)');
+
+            function setMenuOpen(open) {
+                menu.classList.toggle('active', open);
+                menuButton.setAttribute('aria-expanded', String(open));
+                menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+                icon.classList.toggle('fa-bars', !open);
+                icon.classList.toggle('fa-times', open);
+                document.body.classList.toggle('menu-open', open && mobileQuery.matches);
             }
-        }
+
+            window.toggleMenu = function () {
+                setMenuOpen(!menu.classList.contains('active'));
+            };
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => setMenuOpen(false));
+            });
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') setMenuOpen(false);
+            });
+
+            document.addEventListener('click', event => {
+                if (!mobileQuery.matches || !menu.classList.contains('active')) return;
+                if (!menu.contains(event.target) && !menuButton.contains(event.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            mobileQuery.addEventListener('change', () => setMenuOpen(false));
+            setMenuOpen(false);
+        })();
     </script>
 
 </body>
